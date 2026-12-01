@@ -1,0 +1,18 @@
+---
+import config from 'virtual:starlight/user-config';
+import { Icon } from '@astrojs/starlight/components';
+import { externalLinkAttributes } from '../utils/external-links.mjs';
+---
+
+{(config.social ?? []).map(({ label, href, icon }) => {
+  const attributes = externalLinkAttributes(href);
+  return <a href={href} {...attributes} rel={['me', attributes.rel].filter(Boolean).join(' ')} class="sl-flex">
+    <span class="sr-only">{label}</span>
+    <Icon name={icon} />
+  </a>;
+})}
+
+<style>
+  a { color: var(--sl-color-text-accent); padding: 0.5em; margin: -0.5em; }
+  a:hover { color: var(--sl-color-white); }
+</style>

@@ -1,0 +1,36 @@
+---
+import { externalLinkAttributes } from '../utils/external-links.mjs';
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+const groups = [
+  { title: 'PgStack', links: [
+    ['Homepage', 'https://pgstack.io'], ['Blog', 'https://pgstack.io/blog'], ['Contact us', 'mailto:hi@pgstack.io'],
+  ] },
+  { title: 'Socials', links: [
+    ['GitHub', 'https://github.com/pgstack-io/pgstack'],
+    ['LinkedIn', 'https://www.linkedin.com/company/pgstack'], ['X', 'https://x.com/pgstack_io'],
+  ] },
+  { title: 'PgStack packages', links: [
+    ['Prisma', 'https://github.com/pgstack-io/bemi-prisma'], ['Ruby on Rails', 'https://github.com/pgstack-io/bemi-rails'],
+    ['TypeORM', 'https://github.com/pgstack-io/bemi-typeorm'], ['SQLAlchemy', 'https://github.com/pgstack-io/bemi-sqlalchemy'],
+    ['Supabase JS', 'https://github.com/pgstack-io/bemi-supabase-js'], ['MikroORM', 'https://github.com/pgstack-io/bemi-mikro-orm'],
+    ['Drizzle', 'https://github.com/pgstack-io/bemi-io-drizzle'],
+    ['Django', 'https://github.com/pgstack-io/pgstack-django'],
+  ] },
+];
+---
+<DefaultFooter><slot /></DefaultFooter>
+<nav class="footer-links" aria-label="Footer">
+  {groups.map((group) => <div>
+    <p><strong>{group.title}</strong></p>
+    <ul>{group.links.map(([label, href]) => <li><a href={href} {...externalLinkAttributes(href)}>{label}</a></li>)}</ul>
+  </div>)}
+</nav>
+<p class="copyright">Copyright © {new Date().getFullYear()} PgStack</p>
+<style>
+  .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.5rem; margin-top: 2rem; border-top: 1px solid var(--sl-color-hairline); padding-top: 1.5rem; font-size: 0.875rem; }
+  ul { list-style: none; padding: 0; }
+  li { margin-top: 0.5rem; }
+  a { color: var(--sl-color-gray-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .copyright { text-align: center; margin-top: 2rem; font-size: 0.875rem; }
+</style>

@@ -1,0 +1,74 @@
+:root {
+  --sl-color-accent-low: #e4e4e7;
+  --sl-color-accent: #a1a1aa;
+  --sl-color-accent-high: #fafafa;
+  --sl-content-width: 52rem;
+  --sl-text-h2: 1.75rem;
+  --pg-sidebar-active-bg: #431407;
+  --pg-sidebar-active-text: #fff;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f4f4f5;
+  --sl-color-accent: #52525b;
+  --sl-color-accent-high: #18181b;
+  --pg-sidebar-active-bg: #ffedd5;
+  --pg-sidebar-active-text: #000;
+}
+/* Page headings are authored in Markdown. */
+.content-panel:has(#_top) { padding-block: 0; }
+.content-panel:has(#_top) + .content-panel { border-top: 0; }
+
+.sidebar a[aria-current='page'] {
+  background-color: var(--pg-sidebar-active-bg);
+  color: var(--pg-sidebar-active-text);
+}
+.site-title img {
+  height: 2rem;
+}
+:root[data-theme='dark'] .site-title img {
+  filter: brightness(0) invert(1);
+}
+
+/* Nested groups use the same typography as neighboring page links. */
+.sidebar ul ul summary {
+  padding-block: 0.3em;
+  color: var(--sl-color-gray-2);
+}
+.sidebar ul ul summary .large {
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+  color: inherit;
+}
+@media (max-width: 49.999rem) {
+  .sidebar ul ul summary .large {
+    font-size: var(--sl-text-base);
+  }
+}
+
+/* Shared pages use regular link typography outside the product groups. */
+.sidebar a.pg-sidebar-page {
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+}
+.sidebar a.pg-sidebar-page:not([aria-current='page']) {
+  color: var(--sl-color-gray-2);
+}
+.sidebar .top-level > li:has(> a.pg-sidebar-page) + li:has(> a.pg-sidebar-page) {
+  margin-top: 0;
+}
+@media (max-width: 49.999rem) {
+  .sidebar a.pg-sidebar-page {
+    font-size: var(--sl-text-base);
+  }
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --sl-text-h2: 2rem;
+  }
+}
+
+/* Nested lists should not inherit paragraph-sized spacing after their label. */
+.sl-markdown-content li > :is(ul, ol) {
+  margin-top: 0.25rem;
+}

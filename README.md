@@ -31,10 +31,10 @@ pgstack access start --env production --reason "Investigate delayed orders"
 
 PgStack prints a temporary PostgreSQL connection URL. Use it with `psql`, a GUI, or another PostgreSQL client. You need a PgStack account and a project with Access configured; this CLI connects to the hosted PgStack API. Team admins and engineers can create, extend, and revoke their own sessions. Regular members can sign in and list their own active sessions.
 
-Use a project slug directly, or select an environment. Replace angle-bracketed placeholders with your own slugs:
+Select a project by environment:
 
 ```sh
-pgstack access start <project-slug> --duration 30m
+pgstack access start --env production --duration 30m
 pgstack access start --env staging
 ```
 
@@ -73,7 +73,7 @@ pgstack auth logout
 
 Sessions last up to one hour. Extensions add time but cannot leave more than one hour remaining. Expired or revoked sessions cannot be extended. After revocation, open connections close within one minute.
 
-Use `--organization <slug-or-id>` when you belong to multiple organizations, `--role <name>` to select a configured database role, and `--json` for scripts. `--reason` is required when your project requires a reason. See `pgstack --help` and `pgstack access --help` for all commands.
+Use `--organization <slug-or-id>` when you belong to multiple organizations and `--json` for scripts. `--reason` is required when your project requires a reason. See `pgstack --help` and `pgstack access --help` for all commands.
 
 Login opens your browser; `pgstack auth login --no-browser` prints the URL instead. Credentials are stored in `~/.config/pgstack/credentials.json`. `PGSTACK_CONFIG_DIR` changes that location. Authentication renews during active CLI use and expires after 30 days of inactivity. Logout removes this computer's saved token; it does not invalidate copies or revoke Access sessions. Compiled releases always connect to `https://api.pgstack.io`.
 
@@ -88,12 +88,16 @@ make check
 make test
 make up auth
 make build
-./dist/pgstack --version
+./cli/dist/pgstack --version
 ```
 
 `make up` loads `.env`, which defaults to `https://api.pgstack.dev`. Pass flags after Make's `--`, for example `make up -- access start --env staging`. You can also use `make up ARGS="access start --env staging"`.
 
-The public API contract is in `src/api.ts`. Match the backend's tRPC protocol version when updating dependencies. `bun run build:releases` creates platform binaries and SHA-256 files in `dist/releases/`.
+The public API contract is in `cli/src/api.ts`. Match the backend's tRPC protocol version when updating dependencies. `devbox run "cd cli && bun run build:releases"` creates platform binaries and SHA-256 files in `cli/dist/releases/`.
+
+## Documentation
+
+The public documentation lives in [`docs/`](docs/README.md) and is built with Astro, Starlight, and Pagefind. Run `make docs-up` to develop locally at `http://127.0.0.1:4321/docs`.
 
 ## Repository history
 

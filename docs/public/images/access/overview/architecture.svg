@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title description">
+  <title id="title">PgStack Access architecture</title>
+  <desc id="description">SQL clients connect through the Access proxy to PostgreSQL using a temporary connection URL. Connection and query events pass through an event queue to the event recorder, which writes them to event storage. The query server reads the stored Access events.</desc>
+  <defs>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="#3f3f46" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <marker id="sql-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#71717a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="event-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#71717a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="840" rx="20" fill="#18181b"/>
+  <rect width="1200" height="840" rx="20" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="40" y="57" fill="#fafafa" font-size="30" font-weight="700">PgStack Access</text>
+    <text x="40" y="91" fill="#d4d4d8" font-size="21">SQL traffic and Access events</text>
+
+    <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M330 225H450" stroke="#71717a" marker-start="url(#sql-arrow)" marker-end="url(#sql-arrow)"/>
+      <path d="M750 225H870" stroke="#71717a" marker-start="url(#sql-arrow)" marker-end="url(#sql-arrow)"/>
+      <path d="M600 320V400" stroke="#71717a" marker-end="url(#event-arrow)"/>
+      <path d="M600 560V640" stroke="#71717a" marker-end="url(#event-arrow)"/>
+      <path d="M450 725H330" stroke="#71717a" marker-end="url(#event-arrow)"/>
+    </g>
+
+    <g fill="#d4d4d8" font-size="18" text-anchor="middle">
+      <text x="390" y="181">PostgreSQL</text>
+      <text x="390" y="205">protocol</text>
+      <text x="810" y="181">SQL queries</text>
+      <text x="810" y="205">and results</text>
+      <text x="390" y="681">Read</text>
+      <text x="390" y="705">events</text>
+    </g>
+    <g fill="#d4d4d8" font-size="18">
+      <text x="624" y="366">Event queue</text>
+      <text x="624" y="606">Persist</text>
+    </g>
+
+    <g text-anchor="middle">
+      <rect x="40" y="140" width="280" height="170" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="180" y="214" font-size="26" fill="#fafafa" font-weight="700">SQL clients</text>
+      <text x="180" y="253" font-size="20" fill="#d4d4d8">Temporary connection URL</text>
+
+      <rect x="460" y="140" width="280" height="170" rx="18" fill="#36251c" stroke="#ff6900" stroke-width="2"/>
+      <text x="600" y="187" font-size="26" fill="#fafafa" font-weight="700">Access proxy</text>
+      <text x="600" y="225" font-size="20" fill="#d4d4d8">Session validation</text>
+      <text x="600" y="254" font-size="20" fill="#d4d4d8">Query forwarding</text>
+      <text x="600" y="283" font-size="20" fill="#d4d4d8">Optional read-only mode</text>
+
+      <rect x="880" y="140" width="280" height="170" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="1020" y="214" font-size="26" fill="#fafafa" font-weight="700">Your PostgreSQL</text>
+      <text x="1020" y="253" font-size="20" fill="#d4d4d8">Executes SQL queries</text>
+
+      <rect x="460" y="410" width="280" height="140" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="600" y="470" font-size="26" fill="#fafafa" font-weight="700">Event recorder</text>
+      <text x="600" y="512" font-size="20" fill="#d4d4d8">Stores Access events</text>
+
+      <rect x="460" y="650" width="280" height="150" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="600" y="711" font-size="26" fill="#fafafa" font-weight="700">Event storage</text>
+      <text x="600" y="753" font-size="20" fill="#d4d4d8">SQL and connection events</text>
+
+      <rect x="40" y="650" width="280" height="150" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="180" y="711" font-size="26" fill="#fafafa" font-weight="700">Query server</text>
+      <text x="180" y="753" font-size="20" fill="#d4d4d8">PostgreSQL-compatible</text>
+    </g>
+  </g>
+</svg>
