@@ -1,72 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" role="img" aria-labelledby="title description">
-  <title id="title">PgStack Audit architecture</title>
-  <desc id="description">Your application writes to PostgreSQL. An optional ORM integration adds application context. A CDC reader captures committed changes from the write-ahead log and sends them through an event queue to a change processor. Change history is stored separately and read through a PostgreSQL-compatible query server for querying.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="606" viewBox="0 0 1200 606" role="img" aria-labelledby="title description">
+  <title id="title">PgStack Audit</title>
+  <desc id="description">Application writes reach PostgreSQL. The CDC reader streams committed changes to the project database, where SQL clients can query row history.</desc>
   <defs>
     <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
       <path d="M100 0H0V100" fill="none" stroke="#3f3f46" stroke-width="1" opacity="0.55"/>
     </pattern>
     <marker id="sql-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M2 2L10 6L2 10" fill="none" stroke="#71717a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="capture-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M2 2L10 6L2 10" fill="none" stroke="#71717a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="event-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect width="1200" height="1000" rx="20" fill="#18181b"/>
-  <rect width="1200" height="1000" rx="20" fill="url(#grid)"/>
-  <g font-family="Arial, Helvetica, sans-serif">
-    <text x="40" y="57" fill="#fafafa" font-size="30" font-weight="700">PgStack Audit</text>
-    <text x="40" y="91" fill="#d4d4d8" font-size="21">Database changes with optional application context</text>
-
-    <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M330 220H870" stroke="#71717a" marker-end="url(#sql-arrow)"/>
-      <path d="M330 315H870" stroke="#71717a" stroke-dasharray="7 8" marker-end="url(#capture-arrow)"/>
-      <path d="M1020 390V500" stroke="#71717a" marker-end="url(#capture-arrow)"/>
-      <path d="M870 585H750" stroke="#71717a" marker-end="url(#capture-arrow)"/>
-      <path d="M600 670V790" stroke="#71717a" marker-end="url(#capture-arrow)"/>
-      <path d="M450 880H330" stroke="#71717a" marker-end="url(#sql-arrow)"/>
+  <rect width="1200" height="606" rx="20" fill="#18181b"/>
+  <rect width="1200" height="606" rx="20" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#d4d4d8" font-size="22">
+    <rect x="418" y="370" width="764" height="196" rx="28" fill="#ff6900" fill-opacity=".035" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="9 7"/>
+    <rect x="452" y="355" width="108" height="30" fill="#18181b"/>
+    <text x="506" y="377" font-size="21" font-weight="700">PgStack</text>
+    <text x="40" y="60" text-anchor="start" font-size="32" font-weight="700" fill="#fafafa">PgStack Audit</text>
+    <g transform="translate(40 104)">
+      <rect width="320" height="152" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="160" y="51" font-size="27" font-weight="700" fill="#fafafa">Your application</text>
+      <text x="160" y="87">Requests and jobs</text>
+      <text x="160" y="120">Optional ORM context</text>
     </g>
-
-    <g fill="#d4d4d8" font-size="18" text-anchor="middle">
-      <text x="600" y="196">SQL to change data</text>
-      <text x="600" y="291">Application context</text>
-      <text x="810" y="566">Event queue</text>
-      <text x="390" y="837">Read</text>
-      <text x="390" y="861">changes</text>
+    <g transform="translate(840 104)">
+      <rect width="320" height="152" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="160" y="68" font-size="27" font-weight="700" fill="#fafafa">Your PostgreSQL</text>
+      <text x="160" y="104">Primary database</text>
     </g>
-    <g fill="#d4d4d8" font-size="18">
-      <text x="1044" y="429">Logical</text>
-      <text x="1044" y="453">replication</text>
-      <text x="624" y="738">Persist changes</text>
+    <path d="M372 180H828" stroke="#a1a1aa" stroke-width="3" fill="none" marker-end="url(#sql-arrow)"/>
+    <text x="600" y="155" font-size="20">Writes and optional context</text>
+    <path d="M1000 268V380" stroke="#a1a1aa" stroke-width="3" fill="none" marker-end="url(#sql-arrow)"/>
+    <text x="867" y="330" font-size="20">Logical replication</text>
+    <g transform="translate(840 392)">
+      <rect width="320" height="152" rx="18" fill="#36251c" stroke="#ff6900" stroke-width="2"/>
+      <text x="160" y="51" font-size="27" font-weight="700" fill="#fafafa">CDC reader</text>
+      <text x="160" y="87">Committed</text>
+      <text x="160" y="120">row changes</text>
     </g>
-
-    <g text-anchor="middle">
-      <rect x="40" y="150" width="280" height="230" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-      <text x="180" y="198" font-size="26" fill="#fafafa" font-weight="700">Your application</text>
-      <text x="180" y="235" font-size="20" fill="#d4d4d8">Requests and jobs</text>
-      <rect x="60" y="270" width="240" height="85" rx="12" fill="#36251c" stroke="#ff6900" stroke-width="2"/>
-      <text x="180" y="305" font-size="26" fill="#fafafa" font-weight="700">ORM integration</text>
-      <text x="180" y="335" font-size="20" fill="#d4d4d8">Optional</text>
-
-      <rect x="880" y="150" width="280" height="230" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-      <text x="1020" y="254" font-size="26" fill="#fafafa" font-weight="700">Your PostgreSQL</text>
-      <text x="1020" y="296" font-size="20" fill="#d4d4d8">Primary database</text>
-
-      <rect x="880" y="510" width="280" height="150" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-      <text x="1020" y="571" font-size="26" fill="#fafafa" font-weight="700">CDC reader</text>
-      <text x="1020" y="613" font-size="20" fill="#d4d4d8">Reads WAL events</text>
-
-      <rect x="460" y="510" width="280" height="150" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-      <text x="600" y="571" font-size="26" fill="#fafafa" font-weight="700">Change processor</text>
-      <text x="600" y="613" font-size="20" fill="#d4d4d8">Stores change history</text>
-
-      <rect x="460" y="800" width="280" height="160" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-      <text x="600" y="865" font-size="26" fill="#fafafa" font-weight="700">Change history</text>
-      <text x="600" y="907" font-size="20" fill="#d4d4d8">Rows and context</text>
-
-      <rect x="40" y="800" width="280" height="160" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-      <text x="180" y="865" font-size="26" fill="#fafafa" font-weight="700">Query server</text>
-      <text x="180" y="907" font-size="20" fill="#d4d4d8">PostgreSQL-compatible</text>
+    <g transform="translate(440 392)">
+      <rect width="320" height="152" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="160" y="51" font-size="27" font-weight="700" fill="#fafafa">PgStack database</text>
+      <text x="160" y="87">Row history</text>
+      <text x="160" y="120">and context</text>
     </g>
+    <g transform="translate(40 392)">
+      <rect width="320" height="152" rx="18" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+      <text x="160" y="68" font-size="27" font-weight="700" fill="#fafafa">SQL clients</text>
+      <text x="160" y="104">Historical SQL queries</text>
+    </g>
+    <path d="M828 468H772" stroke="#a1a1aa" stroke-width="3" fill="none" marker-end="url(#sql-arrow)"/>
+    <path d="M428 468H372" stroke="#a1a1aa" stroke-width="3" fill="none" marker-end="url(#sql-arrow)"/>
   </g>
 </svg>

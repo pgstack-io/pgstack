@@ -1,0 +1,23 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+---
+<DefaultHead />
+<script>
+  if (import.meta.env.DEV) {
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
+    if (favicon) {
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 32;
+        canvas.height = 32;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        context.filter = 'grayscale(1)';
+        context.drawImage(image, 0, 0, 32, 32);
+        favicon.href = canvas.toDataURL('image/png');
+      };
+      image.src = favicon.href;
+    }
+  }
+</script>

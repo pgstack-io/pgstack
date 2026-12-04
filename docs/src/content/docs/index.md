@@ -42,6 +42,12 @@ PgStack Audit captures row-level inserts, updates, and deletes using PostgreSQL 
 - [ORM integrations](/docs/audit#supported-orms)
 - [Query change history](/docs/audit/query-change-history)
 
+## Architecture overview
+
+![Engineers and AI agents use Access for live SQL and Audit for row history. Both share a PgStack database separate from your existing PostgreSQL database.](/docs/images/architecture.svg)
+
+Access records queries sent through the proxy. Audit captures changes to tracked tables even when applications write directly to PostgreSQL. PgStack stores session recordings and row history together in a serverless database for your project.
+
 ---
 
 Setup requires a [PgStack account](https://pgstack.io/sign-up). For help connecting your database, [contact us](mailto:hi@pgstack.io).

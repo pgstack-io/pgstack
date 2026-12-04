@@ -16,7 +16,7 @@ export default defineConfig({
     logo: { src: './public/images/brand/pgstack-logo.png', alt: 'PgStack', replacesTitle: true },
     favicon: '/images/brand/favicon.ico',
     customCss: ['./src/styles/custom.css'],
-    components: { PageTitle: './src/components/PageTitle.astro', Footer: './src/components/Footer.astro', SocialIcons: './src/components/SocialIcons.astro' },
+    components: { Head: './src/components/Head.astro', PageTitle: './src/components/PageTitle.astro', Footer: './src/components/Footer.astro', SocialIcons: './src/components/SocialIcons.astro' },
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/pgstack-io/pgstack' }],
     sidebar: [
       { slug: 'index', label: 'PgStack Docs' },

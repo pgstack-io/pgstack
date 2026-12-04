@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1090" viewBox="0 0 1200 1090" role="img" aria-labelledby="title description">
+  <title id="title">PgStack architecture</title>
+  <desc id="description">Engineers and AI agents query live PostgreSQL through Access. Audit captures changes through logical replication. Both store history in a separate PgStack database.</desc>
+  <defs>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="#3f3f46" opacity=".55"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .box { fill: #27272a; stroke: #52525b; stroke-width: 2 }
+      .product { fill: #36251c; stroke: #ff6900; stroke-width: 2 }
+      .heading { fill: #fafafa; font-size: 27px; font-weight: 700 }
+      .link { stroke: #a1a1aa; stroke-width: 3; marker-start: url(#arrow); marker-end: url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1200" height="1090" rx="20" fill="#18181b"/>
+  <rect width="1200" height="1090" rx="20" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" fill="#d4d4d8">
+    <text x="40" y="60" text-anchor="start" font-size="32" font-weight="700" fill="#fafafa">PgStack architecture</text>
+    <g transform="translate(0 72)">
+    <rect class="box" x="40" y="36" width="544" height="124" rx="18"/>
+    <text class="heading" x="312" y="90">Engineers</text>
+    <text x="312" y="130">UI · SQL · CLI</text>
+    <rect class="box" x="616" y="36" width="544" height="124" rx="18"/>
+    <text class="heading" x="888" y="90">AI agents</text>
+    <text x="888" y="130">SQL · CLI</text>
+    <path d="M312 174V208Q312 216 320 216H880Q888 216 888 208V174" fill="none" stroke="#a1a1aa" stroke-width="3"/>
+    <path d="M600 216V266" stroke="#a1a1aa" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g transform="translate(0 34)">
+    <rect x="40" y="242" width="1120" height="464" rx="28" fill="#ff6900" fill-opacity=".035" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="9 7"/>
+    <text class="heading" x="600" y="296">PgStack</text>
+    <rect class="product" x="72" y="324" width="514" height="192" rx="18"/>
+    <text class="heading" x="329" y="373">Access</text>
+    <text x="329" y="413">Temporary Postgres credentials</text>
+    <text x="329" y="449">Read-only and custom access</text>
+    <text x="329" y="485">Recorded SQL queries</text>
+    <rect class="product" x="614" y="324" width="514" height="192" rx="18"/>
+    <text class="heading" x="871" y="373">Audit</text>
+    <text x="871" y="413">Automatic row-level tracking</text>
+    <text x="871" y="449">Before-and-after values</text>
+    <text x="871" y="485">Application context</text>
+    <rect class="box" x="72" y="548" width="1056" height="126" rx="18"/>
+    <text class="heading" x="600" y="602">PgStack database</text>
+    <text x="600" y="644">Recorded SQL sessions and row-level change history</text>
+
+    <path class="link" d="M312 720V800"/>
+    <text x="342" y="766" text-anchor="start" font-size="20">Live SQL</text>
+    <path d="M888 800V720" stroke="#a1a1aa" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="858" y="766" text-anchor="end" font-size="20">Logical replication</text>
+    <rect class="box" x="40" y="814" width="1120" height="124" rx="18"/>
+    <text class="heading" x="600" y="868">Your existing PostgreSQL</text>
+    <text x="600" y="908">No migration required</text>
+    </g>
+    </g>
+  </g>
+</svg>

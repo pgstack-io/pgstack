@@ -10,6 +10,12 @@ sidebar:
 
 ## 2026-12
 
+* [PgStack](https://pgstack.io/)
+  * Added [architecture diagrams](/docs#architecture-overview) for the platform, Access, and Audit.
+  * Published new [documentation](/docs) for PgStack Access and PgStack Audit.
+  * Sunset bemi.io, now [PgStack Audit](https://pgstack.io/?product=audit).
+  * Added a [security overview](https://pgstack.io/security) and [contact form](https://pgstack.io/contact-us).
+
 * [PgStack Access](https://pgstack.io/?product=access)
   * Published [AI Agents Shouldn't Have Permanent Database Credentials](https://pgstack.io/blog/ai-agent-postgres-access) blog post.
 

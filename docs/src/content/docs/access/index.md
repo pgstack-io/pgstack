@@ -42,9 +42,9 @@ Sessions expire automatically and can be revoked early.
 
 The PgStack CLI authenticates your account and requests a temporary session. Your PostgreSQL client connects to the proxy using the session's connection URL.
 
-![PgStack Access architecture showing live SQL traffic through the proxy to PostgreSQL and the event pipeline through a queue, processor, storage, and query server](/docs/images/access/overview/architecture.svg)
+![PgStack Access architecture showing live SQL traffic through the proxy to PostgreSQL and session recordings stored in the PgStack project database](/docs/images/access/overview/architecture.svg)
 
-The proxy forwards queries to your PostgreSQL database and sends connection and query events to a queue. A processor stores those events separately from your database. The query server reads the stored Access events.
+The proxy forwards queries to PostgreSQL and records connection and query events in your PgStack project database. You can review them in [recorded sessions](/docs/access/sessions).
 
 Access and [Audit](/docs/audit) can be used independently.
 
