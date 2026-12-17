@@ -11,7 +11,7 @@ sidebar:
 
 # Prisma
 
-[View the integration on GitHub](https://github.com/pgstack-io/bemi-prisma)
+[View the integration on GitHub](https://github.com/pgstack-io/pgstack-prisma)
 
 [PgStack Audit](https://pgstack.io/) plugs into [Prisma](https://github.com/prisma/prisma) and PostgreSQL to track database changes automatically. It supports audit trails with application context and historical queries in your application.
 
@@ -28,13 +28,13 @@ This package passes application-specific context with database changes through t
 1. Install the NPM package
 
 ```sh
-npm install @bemi-db/prisma
+npm install @pgstack/prisma
 ```
 
 2. Generate a Prisma migration file to add lightweight [PostgreSQL triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html) for passing application context with all data changes into PostgreSQL replication log
 
 ```sh
-npx bemi migration:create
+npx @pgstack/prisma migration:create
 ```
 
 3. Run the Prisma migration
@@ -54,14 +54,14 @@ generator client {
 }
 ```
 
-Enable PostgreSQL adapter for your Prisma client by using `withBemiExtension`:
+Enable PostgreSQL adapter for your Prisma client by using `withPgStackExtension`:
 
 ```ts title="src/prisma.ts"
-import { PrismaPg, withBemiExtension } from "@bemi-db/prisma";
+import { PrismaPg, withPgStackExtension } from "@pgstack/prisma";
 import { PrismaClient } from '@prisma/client';
 
 const adapter = PrismaPg({ connectionString: process.env.DATABASE_URL });
-const prisma = withBemiExtension(new PrismaClient({ adapter }));
+const prisma = withPgStackExtension(new PrismaClient({ adapter }));
 ```
 
 Now you can specify custom application context that will be automatically passed with all data changes by following the code examples below.
@@ -74,16 +74,16 @@ Application context:
 
 ### Express.js
 
-Add the `bemiMiddleware` [Express.js](https://expressjs.com/) middleware to pass application context with all underlying data changes made within an HTTP request:
+Add the `pgstackMiddleware` [Express.js](https://expressjs.com/) middleware to pass application context with all underlying data changes made within an HTTP request:
 
 ```ts title="src/index.ts"
-import { bemiMiddleware } from "@bemi-db/prisma";
+import { pgstackMiddleware } from "@pgstack/prisma";
 import express, { Request } from "express";
 
 const app = express();
 
 app.use(
-  bemiMiddleware((req: Request) => ({
+  pgstackMiddleware((req: Request) => ({
     // Customizable context
     userId: req.user?.id,
     endpoint: req.url,
@@ -94,15 +94,15 @@ app.use(
 
 ### Apollo Server
 
-If you use [Apollo Server](https://www.apollographql.com/docs/apollo-server), it's possible use the `BemiApolloServerPlugin` to pass application context with all underlying data changes made within a GraphQL request:
+If you use [Apollo Server](https://www.apollographql.com/docs/apollo-server), it's possible use the `PgStackApolloServerPlugin` to pass application context with all underlying data changes made within a GraphQL request:
 
 ```ts title="src/apollo-server.ts"
-import { BemiApolloServerPlugin } from "@bemi-db/prisma";
+import { PgStackApolloServerPlugin } from "@pgstack/prisma";
 import { ApolloServer } from "@apollo/server";
 
 new ApolloServer({
   plugins: [
-    BemiApolloServerPlugin(({ request, contextValue }: any) => ({
+    PgStackApolloServerPlugin(({ request, contextValue }: any) => ({
       // Customizable context
       userId: contextValue.userId,
       operationName: request.operationName,
@@ -115,24 +115,24 @@ new ApolloServer({
 
 ### Next.js
 
-With [Next.js](https://github.com/vercel/next.js) API Routes, it is possible to use the `setBemiContext` function to set application context in a handler function:
+With [Next.js](https://github.com/vercel/next.js) API Routes, it is possible to use the `setPgStackContext` function to set application context in a handler function:
 
 ```ts title="pages/api/endpoint.ts"
-import { setBemiContext } from "@bemi-db/prisma";
+import { setPgStackContext } from "@pgstack/prisma";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   // Customizable context
-  setBemiContext({ url: req.url, userToken: req.cookies['user-token'] });
+  setPgStackContext({ url: req.url, userToken: req.cookies['user-token'] });
 
   // ...
 }
 ```
 
-Alternatively, you can use our Express.js-compatible `bemiMiddleware` middleware with [next-connect](https://github.com/hoangvvo/next-connect):
+Alternatively, you can use our Express.js-compatible `pgstackMiddleware` middleware with [next-connect](https://github.com/hoangvvo/next-connect):
 
 ```ts title="pages/api/endpoint.ts"
-import { bemiMiddleware } from "@bemi-db/prisma";
+import { pgstackMiddleware } from "@pgstack/prisma";
 import { createRouter, expressWrapper } from "next-connect";
 import type { NextApiRequest, NextApiResponse } from "next";
 
@@ -140,7 +140,7 @@ const router = createRouter<NextApiRequest, NextApiResponse>();
 
 router.use(
   // Customizable context
-  bemiMiddleware((req) => ({ url: req.url, userToken: req.cookies['user-token'] }))
+  pgstackMiddleware((req) => ({ url: req.url, userToken: req.cookies['user-token'] }))
 ).get((req, res) => {
   // ...
 })
@@ -154,18 +154,18 @@ Note that Next.js middlewares are not supported because they cannot be executed 
 
 ### T3 Stack
 
-With the [T3 Stack](https://create.t3.gg/), you can use the `bemiTRPCMiddleware` that sets the PgStack Audit context in the tRPC context for all API calls:
+With the [T3 Stack](https://create.t3.gg/), you can use the `pgstackTRPCMiddleware` that sets the PgStack Audit context in the tRPC context for all API calls:
 
 ```ts title="src/server/api/trpc.ts"
-import { bemiTRPCMiddleware } from "@bemi-db/prisma";
+import { pgstackTRPCMiddleware } from "@pgstack/prisma";
 
 // Create a context middleware for tRPC to set the application context
-const bemiMiddleware = bemiTRPCMiddleware(t, ({ ctx }) => ({
+const pgstackMiddleware = pgstackTRPCMiddleware(t, ({ ctx }) => ({
   userId: ctx.session?.user?.id,
 }));
 
 // Use the context middleware in your tRPC procedures
-export const publicProcedure = t.procedure.use(bemiMiddleware);
+export const publicProcedure = t.procedure.use(pgstackMiddleware);
 ```
 
 Once it's done, make sure to update your tRPC procedures to perform database changes in the same async context.
@@ -186,16 +186,16 @@ create: publicProcedure
 
 ### Inline context
 
-It is also possible to manually set or merge context by using the `setBemiContext` and `mergeBemiContext` functions:
+It is also possible to manually set or merge context by using the `setPgStackContext` and `mergePgStackContext` functions:
 
 ```ts title="src/my-worker.ts"
-import { setBemiContext } from "@bemi-db/prisma";
+import { setPgStackContext } from "@pgstack/prisma";
 
 const MyWorker = () => {
-  setBemiContext({ worker: 'MyWorker', stage: 'calculate' })
+  setPgStackContext({ worker: 'MyWorker', stage: 'calculate' })
   // ...
 
-  mergeBemiContext({ stage: 'store' })
+  mergePgStackContext({ stage: 'store' })
   // ...
 }
 ```
@@ -208,11 +208,11 @@ You can automatically inject the original SQL query that performed data changes 
 This can be useful for troubleshooting purposes:
 
 ```ts title="src/prisma.ts"
-import { PrismaPg, withBemiExtension } from "@bemi-db/prisma";
+import { PrismaPg, withPgStackExtension } from "@pgstack/prisma";
 import { PrismaClient } from '@prisma/client';
 
 const adapter = PrismaPg({ connectionString: process.env.DATABASE_URL });
-const prisma = withBemiExtension(
+const prisma = withPgStackExtension(
   new PrismaClient({ adapter }),
   { injectSqlInContext: true },
 );
@@ -223,11 +223,11 @@ const prisma = withBemiExtension(
 If you want to enable context passing only for specific models, you can specify an `includeModels` list:
 
 ```ts title="src/prisma.ts"
-import { PrismaPg, withBemiExtension } from "@bemi-db/prisma";
+import { PrismaPg, withPgStackExtension } from "@pgstack/prisma";
 import { PrismaClient } from '@prisma/client';
 
 const adapter = PrismaPg({ connectionString: process.env.DATABASE_URL });
-const prisma = withBemiExtension(
+const prisma = withPgStackExtension(
   new PrismaClient({ adapter }),
   { includeModels: ['User', 'Comment'] },
 );
@@ -340,5 +340,5 @@ const changes = await pgstackPrisma.$queryRaw`
 
 ## License
 
-Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/bemi-prisma/blob/main/LICENSE).
+Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/pgstack-prisma/blob/main/LICENSE).
 If you need to modify and distribute the code, please release it to contribute back to the open-source community.

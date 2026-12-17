@@ -28,42 +28,42 @@ This Python package passes application-specific context with database changes th
 1. Install the Python package
 
 ```sh
-pip install bemi-django
+pip install pgstack-django
 ```
 
-2. Add `bemi` app to your Django project's `INSTALLED_APPS`
+2. Add the PgStack app to your Django project's `INSTALLED_APPS`
 
 ```py title="settings.py"
 INSTALLED_APPS = [
     # Your other apps
-    'bemi',
+    'pgstack_django.PgStackConfig',
 ]
 ```
 
 3. Run the migration add lightweight [PostgreSQL triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html) for passing application context with all data changes into PostgreSQL replication log
 
 ```sh
-python manage.py migrate bemi
+python manage.py migrate
 ```
 
 ## Usage
 
-Add the PgStack Audit middleware to your Django project app and add the path to a custom `get_bemi_context` function to automatically pass application context with all tracked database changes made within an HTTP request:
+Add the PgStack Audit middleware to your Django project app and add the path to a custom `get_pgstack_context` function to automatically pass application context with all tracked database changes made within an HTTP request:
 
 ```py title="settings.py"
 MIDDLEWARE = [
     # Your other middlewares
-    'bemi.BemiMiddleware',
+    'pgstack_django.PgStackMiddleware',
 ]
 
-BEMI_CONTEXT_FUNCTION = 'your_project.utils.get_bemi_context'
+PGSTACK_CONTEXT_FUNCTION = 'your_project.utils.get_pgstack_context'
 ```
 
 You can specify custom application context:
 
 ```py title="your_project/utils.py"
 
-def get_bemi_context(request):
+def get_pgstack_context(request):
     # Return any custom context dict
     return {
       'user_id': request.user.id,
@@ -114,7 +114,7 @@ To query historical data, configure an additional [database connection](https://
 ```python title="django/todo_project/settings.py"
 DATABASES = {
     'default': ...
-    'bemi': {
+    'pgstack': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.getenv('DESTINATION_DB_DATABASE'),
         'USER': os.getenv('DESTINATION_DB_USERNAME'),
@@ -124,22 +124,22 @@ DATABASES = {
     }
 }
 
-DATABASE_ROUTERS = ['bemi.BemiDatabaseRouter']
+DATABASE_ROUTERS = ['pgstack_django.PgStackDatabaseRouter']
 ```
 
-Add inheritance to tracked models or query directly with the `BemiChange` model.
+Use `PgStackRecordMixin` on tracked models or query the existing `changes` table with `PgStackChange`.
 
 ```python title="django/todos/models.py"
-class Todo(BemiRecordMixin, models.Model):
+class Todo(PgStackRecordMixin, models.Model):
   ...
 ```
 
 ### Query changes
 ```python
-from bemi.models import BemiChange
+from pgstack_django.models import PgStackChange
 
-BemiChange.objects.last()
-# => <BemiChange: BemiChange object (cd9651ff-e378-41f7-add0-c4fdfa1575ae)>
+PgStackChange.objects.last()
+# => <PgStackChange: PgStackChange object (cd9651ff-e378-41f7-add0-c4fdfa1575ae)>
 #  id: "cd9651ff-e378-41f7-add0-c4fdfa1575ae",
 #  committed_at: Tue, 25 Apr 2024 22:15:50.890000000 UTC +00:00,
 #  table: "todos",
@@ -157,9 +157,9 @@ BemiChange.objects.last()
 ### Diff changed values
 
 ```python
-from bemi.models import BemiChange
+from pgstack_django.models import PgStackChange
 
-BemiChange.objects.last().diff()
+PgStackChange.objects.last().diff()
 # => { "task" => ["Walk", "Run"], "completed" => [false, true] }
 ```
 
@@ -169,61 +169,61 @@ BemiChange.objects.last().diff()
 from todos.models import Todo
 
 record = Todo.objects.get(pk=...)
-record.bemi_changes()
+record.pgstack_changes()
 ```
 
 ### Query by field
 
 ```python
 from todos.models import Todo
-from bemi.models import BemiChange
+from pgstack_django.models import PgStackChange
 
 # Last change that impacted the "task" field
-record.bemi_changes(field_name='task').last()
-BemiChange.objects.field_changed(table='todos', primary_key='cd9651ff-e378-41f7-add0-c4fdfa1575ae', field_name='task').last()
+record.pgstack_changes(field_name='task').last()
+PgStackChange.objects.field_changed(table='todos', primary_key='cd9651ff-e378-41f7-add0-c4fdfa1575ae', field_name='task').last()
 ```
 
 ### Filter by values
 
 ```python
 # Query by the previous values
-record.bemi_changes().before({'task': 'Walk'})
-record.bemi_changes().before({'task': 'Walk', 'completed': false})
-record.bemi_changes().before_not({'task': 'Run'})
+record.pgstack_changes().before({'task': 'Walk'})
+record.pgstack_changes().before({'task': 'Walk', 'completed': false})
+record.pgstack_changes().before_not({'task': 'Run'})
 
 # Query by the new values
-record.bemi_changes().after('task': 'Run')
-record.bemi_changes().after('task': 'Run', 'completed': true)
-record.bemi_changes().after_not('task': 'Walk')
+record.pgstack_changes().after('task': 'Run')
+record.pgstack_changes().after('task': 'Run', 'completed': true)
+record.pgstack_changes().after_not('task': 'Walk')
 
 # Query by the context values
-record.bemi_changes().context({'user_id': 1})
-record.bemi_changes().context({'user_id': 1, 'api_endpoint': '/tasks/complete'})
-record.bemi_changes().context_not({'user_id': 123})
+record.pgstack_changes().context({'user_id': 1})
+record.pgstack_changes().context({'user_id': 1, 'api_endpoint': '/tasks/complete'})
+record.pgstack_changes().context_not({'user_id': 123})
 
 # Chain methods
-record.bemi_changes.before({'task': 'Walk'}).after({'task': 'Run'})
+record.pgstack_changes.before({'task': 'Walk'}).after({'task': 'Run'})
 ```
 
 ### Filter by operation
 
 ```python
-record.bemi_changes().created()
-record.bemi_changes().updated()
-record.bemi_changes().deleted()
+record.pgstack_changes().created()
+record.pgstack_changes().updated()
+record.pgstack_changes().deleted()
 ```
 
 ### Sort changes
 
 ```python
-record.bemi_changes().asc()
-record.bemi_changes().desc()
+record.pgstack_changes().asc()
+record.pgstack_changes().desc()
 ```
 
 ### Build a custom query
 
 ```python
-changes = BemiChange.objects.
+changes = PgStackChange.objects.
   .filter(table='todos', operation='UPDATE')
   .filter(context__contains={"user_id": 1})
   .order_by('-committed_at')

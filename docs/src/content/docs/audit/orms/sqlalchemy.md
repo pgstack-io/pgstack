@@ -11,7 +11,7 @@ sidebar:
 
 # SQLAlchemy
 
-[View the integration on GitHub](https://github.com/pgstack-io/bemi-sqlalchemy)
+[View the integration on GitHub](https://github.com/pgstack-io/pgstack-sqlalchemy)
 
 [PgStack Audit](https://pgstack.io/) plugs into [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy) and PostgreSQL to track database changes automatically. It supports audit trails with application context and historical queries in your application.
 
@@ -28,7 +28,7 @@ This Python package passes application-specific context with database changes th
 1. Install the Python package
 
 ```sh
-pip install bemi-sqlalchemy
+pip install pgstack-sqlalchemy
 ```
 
 2. Generate an [Alembic](https://github.com/sqlalchemy/alembic) migration file to add lightweight [PostgreSQL triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html) for passing application context with all data changes into PostgreSQL replication log
@@ -43,10 +43,10 @@ And add the following code:
 ...
 
 def upgrade() -> None:
-    Bemi.migration_upgrade()
+    PgStack.migration_upgrade()
 
 def downgrade() -> None:
-    Bemi.migration_downgrade()
+    PgStack.migration_downgrade()
 ```
 
 3. Run the Alembic migration
@@ -60,11 +60,11 @@ alembic upgrade head
 You can specify custom application context that will be automatically passed with all data changes:
 
 ```py
-from bemi import Bemi
+from pgstack_sqlalchemy import PgStack
 from sqlalchemy import create_engine
 engine = create_engine(DATABASE_URL)
 
-Bemi.set_context({ "process": "MyWorker" })
+PgStack.set_context({ "process": "MyWorker" })
 
 with engine.connect() as connection:
     connection.execute("INSERT INTO ...")
@@ -84,13 +84,13 @@ Application context will automatically include the original SQL query that perfo
 Add a middleware to your [FastAPI](https://github.com/tiangolo/fastapi) app to automatically pass application context with all tracked database changes made within an HTTP request:
 
 ```py
-from bemi import BemiFastAPIMiddleware
+from pgstack_sqlalchemy import PgStackFastAPIMiddleware
 from fastapi import FastAPI
 
 app = FastAPI()
 
 app.add_middleware(
-    BemiFastAPIMiddleware,
+    PgStackFastAPIMiddleware,
     set_context=lambda request : {
         "user_id": current_user(request),
         "endpoint": request.url.path,
@@ -126,6 +126,6 @@ Example output:
 
 ## License
 
-Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/bemi-sqlalchemy/blob/main/LICENSE).
+Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/pgstack-sqlalchemy/blob/main/LICENSE).
 If you need to modify and distribute the code, please release it to contribute back to the open-source community.
 hide_title: true

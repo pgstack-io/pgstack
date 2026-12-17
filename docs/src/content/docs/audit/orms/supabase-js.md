@@ -11,7 +11,7 @@ sidebar:
 
 # Supabase JS
 
-[View the integration on GitHub](https://github.com/pgstack-io/bemi-supabase-js)
+[View the integration on GitHub](https://github.com/pgstack-io/pgstack-supabase-js)
 
 [PgStack Audit](https://pgstack.io/) plugs into [Supabase JS](https://github.com/supabase/supabase-js) and PostgreSQL to track database changes automatically. It supports audit trails with application context and historical queries in your application.
 
@@ -27,13 +27,13 @@ This package passes application-specific context with database changes through t
 1. Install the NPM package
 
 ```sh
-npm install @bemi-db/supabase-js
+npm install @pgstack/supabase-js
 ```
 
 2. Generate a Supabase JS migration file to add a [Database Function](https://supabase.com/docs/guides/database/functions) for passing application context with all data changes into PostgreSQL replication log
 
 ```sh
-npx bemi migration new
+npx @pgstack/supabase-js migration new
 ```
 
 3. Run the Supabase JS migration
@@ -47,7 +47,7 @@ npx supabase migration up
 You can specify custom application context that will be automatically passed with all data changes by calling `setContext` in your [Supabase Edge Function](https://supabase.com/docs/guides/functions):
 
 ```ts
-import { setContext } from 'https://esm.sh/@bemi-db/supabase-js@0.1.0'
+import { setContext } from 'https://esm.sh/@pgstack/supabase-js@0.2.0'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.43.5'
 
 Deno.serve(async (req) => {
@@ -97,5 +97,5 @@ Example output:
 
 ## License
 
-Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/bemi-supabase-js/blob/main/LICENSE).
+Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/pgstack-supabase-js/blob/main/LICENSE).
 If you need to modify and distribute the code, please release it to contribute back to the open-source community.

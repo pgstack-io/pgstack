@@ -11,7 +11,7 @@ sidebar:
 
 # MikroORM
 
-[View the integration on GitHub](https://github.com/pgstack-io/bemi-mikro-orm)
+[View the integration on GitHub](https://github.com/pgstack-io/pgstack-mikro-orm)
 
 [PgStack Audit](https://pgstack.io/) plugs into [MikroORM](https://github.com/mikro-orm/mikro-orm) and PostgreSQL to track database changes automatically. It supports audit trails with application context and historical queries in your application.
 
@@ -28,13 +28,13 @@ This package passes application-specific context with database changes through t
 1. Install the NPM package
 
 ```sh
-npm install @bemi-db/mikro-orm
+npm install @pgstack/mikro-orm
 ```
 
 2. Generate a MikroORM migration file to add lightweight [PostgreSQL triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html) for passing application context with all data changes into PostgreSQL replication log
 
 ```sh
-npx bemi migration:create --path src/migrations
+npx @pgstack/mikro-orm migration:create --path src/migrations
 ```
 
 3. Run pending MikroORM migrations
@@ -50,7 +50,7 @@ npx mikro-orm-esm migration:up
 Add the `setContext` [Express](https://expressjs.com/) middleware to pass application context with all underlying data changes within an HTTP request:
 
 ```ts title="src/index.ts"
-import { setContext } from "@bemi-db/mikro-orm";
+import { setContext } from "@pgstack/mikro-orm";
 import express, { Request } from "express";
 
 const app = express();
@@ -73,15 +73,15 @@ Application context:
 
 ### Inline context
 
-It is also possible to manually set or override context by using the `bemiContext` function:
+It is also possible to manually set or override context by using the `pgstackContext` function:
 
 ```ts title="src/lambda-function.ts"
-import { bemiContext } from "@bemi-db/prisma";
+import { pgstackContext } from "@pgstack/mikro-orm";
 
 export const handler = async (event) => {
   const orm = await MikroORM.init(config);
 
-  bemiContext({
+  pgstackContext({
     gqlField: `${event.typeName}.${event.fieldName}`,
     gqlArguments: event.arguments,
     origin: event.request.headers.origin,
@@ -118,5 +118,5 @@ Example output:
 
 ## License
 
-Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/bemi-mikro-orm/blob/main/LICENSE).
+Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/pgstack-mikro-orm/blob/main/LICENSE).
 If you need to modify and distribute the code, please release it to contribute back to the open-source community.

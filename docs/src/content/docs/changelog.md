@@ -19,6 +19,16 @@ sidebar:
 * [PgStack Access](https://pgstack.io/?product=access)
   * Published [AI Agents Shouldn't Have Permanent Database Credentials](https://pgstack.io/blog/ai-agent-postgres-access) blog post.
 
+* PgStack packages
+  * [PgStack Django](/docs/audit/orms/django): Added PgStack middleware and models for recording request context and querying audit history.
+  * [PgStack Drizzle](/docs/audit/orms/drizzle): Added a PgStack wrapper for attaching application context to Drizzle writes.
+  * [PgStack MikroORM](/docs/audit/orms/mikro-orm): Added PgStack context helpers and a migration generator for MikroORM.
+  * [PgStack Prisma](/docs/audit/orms/prisma): Added PgStack context helpers for Prisma, Express, Apollo Server, and tRPC.
+  * [PgStack Rails](/docs/audit/orms/rails): Added the PgStack gem for passing request context and querying record changes in Rails.
+  * [PgStack SQLAlchemy](/docs/audit/orms/sqlalchemy): Added PgStack helpers for passing context from SQLAlchemy and FastAPI.
+  * [PgStack Supabase JS](/docs/audit/orms/supabase-js): Added a PgStack helper for attaching application context to Supabase writes.
+  * [PgStack TypeORM](/docs/audit/orms/typeorm): Added PgStack context helpers and a migration generator for TypeORM.
+
 ## 2026-11
 
 * [PgStack](https://pgstack.io/)

@@ -11,7 +11,7 @@ sidebar:
 
 # TypeORM
 
-[View the integration on GitHub](https://github.com/pgstack-io/bemi-typeorm)
+[View the integration on GitHub](https://github.com/pgstack-io/pgstack-typeorm)
 
 [PgStack Audit](https://pgstack.io/) plugs into [TypeORM](https://github.com/typeorm/typeorm) and PostgreSQL to track database changes automatically. It supports audit trails with application context and historical queries in your application.
 
@@ -28,13 +28,13 @@ This package passes application-specific context with database changes through t
 1. Install the NPM package
 
 ```sh
-npm install @bemi-db/typeorm
+npm install @pgstack/typeorm
 ```
 
 2. Generate a TypeORM migration file to add lightweight [PostgreSQL triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html) for passing application context with all data changes into PostgreSQL replication log
 
 ```sh
-npx bemi migration:create ./path-to-migrations-dir
+npx @pgstack/typeorm migration:create ./path-to-migrations-dir
 ```
 
 3. Run pending TypeORM migrations
@@ -50,7 +50,7 @@ npx typeorm migration:run
 Add an [Express](https://expressjs.com/) middleware to pass application context with all underlying data changes within an HTTP request:
 
 ```ts title="src/index.ts"
-import { setContext } from "@bemi-db/typeorm";
+import { setContext } from "@pgstack/typeorm";
 import express, { Request } from "express";
 import { AppDataSource } from "./data-source";
 
@@ -76,16 +76,16 @@ Application context:
 
 ### Inline context
 
-It is also possible to manually set or override context by using the `bemiContext` function:
+It is also possible to manually set or override context by using the `pgstackContext` function:
 
 ```ts title="src/my-worker.ts"
-import { bemiContext } from "@bemi-db/typeorm";
+import { pgstackContext } from "@pgstack/typeorm";
 
 const MyWorker = () => {
-  bemiContext({ worker: 'MyWorker', stage: 'calculate' })
+  pgstackContext({ worker: 'MyWorker', stage: 'calculate' })
   // ...
 
-  bemiContext({ worker: 'MyWorker', stage: 'store' })
+  pgstackContext({ worker: 'MyWorker', stage: 'store' })
   // ...
 }
 ```
@@ -123,7 +123,7 @@ To query the read-only historical data, add the PgStack Audit destination databa
 
 ```ts title="src/data-source.ts"
 import { DataSource } from "typeorm";
-import { Change } from "@bemi-db/typeorm";
+import { Change } from "@pgstack/typeorm";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -167,7 +167,7 @@ PgStackDataSource.initialize()
 Querying Changes:
 
 ```ts
-import { Change } from "@bemi-db/typeorm";
+import { Change } from "@pgstack/typeorm";
 import { PgStackDataSource } from "./index";
 
 const changeRepository = PgStackDataSource.getRepository(Change);
@@ -179,5 +179,5 @@ console.log("changes count: ", changesCount);
 
 ## License
 
-Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/bemi-typeorm/blob/main/LICENSE).
+Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/pgstack-typeorm/blob/main/LICENSE).
 If you need to modify and distribute the code, please release it to contribute back to the open-source community.

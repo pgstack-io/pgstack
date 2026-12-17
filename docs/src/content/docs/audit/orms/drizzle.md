@@ -11,7 +11,7 @@ sidebar:
 
 # Drizzle
 
-[View the integration on GitHub](https://github.com/pgstack-io/bemi-io-drizzle)
+[View the integration on GitHub](https://github.com/pgstack-io/pgstack-drizzle)
 
 [PgStack Audit](https://pgstack.io/) plugs into [Drizzle](https://github.com/drizzle-team/drizzle-orm) and PostgreSQL to track database changes automatically. It supports audit trails with application context and historical queries in your application.
 
@@ -28,7 +28,7 @@ This package passes application-specific context with database changes through t
 1. Install the NPM package
 
 ```sh
-npm install @bemi-io/drizzle
+npm install @pgstack/drizzle
 ```
 
 2. Generate a Drizzle migration file and populate it to add lightweight [PostgreSQL triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html) for passing application context with all data changes into PostgreSQL replication log
@@ -37,7 +37,7 @@ npm install @bemi-io/drizzle
 npx drizzle-kit generate --custom --name=pgstack
 [✓] Your SQL migration file ➜ drizzle/0001_pgstack.sql 🚀
 
-npx bemi migration:generate --path drizzle/0001_pgstack.sql
+npx @pgstack/drizzle migration:generate --path drizzle/0001_pgstack.sql
 ```
 
 3. Run pending Drizzle migrations
@@ -48,13 +48,13 @@ npx drizzle-kit migrate
 
 ## Usage
 
-Wrap your Drizzle instance by using `withBemi`:
+Wrap your Drizzle instance by using `withPgStack`:
 
 ```ts title="src/index.ts"
-import { withBemi } from "@bemi-io/drizzle";
+import { withPgStack } from "@pgstack/drizzle";
 import { drizzle } from 'drizzle-orm/node-postgres';
 
-const db = withBemi(drizzle(process.env.DATABASE_URL!));
+const db = withPgStack(drizzle(process.env.DATABASE_URL!));
 ```
 
 Now you can specify custom application context that will be automatically passed with all data changes by following the code examples below.
@@ -67,17 +67,17 @@ Application context:
 
 ### Express.js
 
-Add the `bemiExpressMiddleware` [Express](https://expressjs.com/) middleware to pass application context with all underlying data changes within an HTTP request:
+Add the `pgstackExpressMiddleware` [Express](https://expressjs.com/) middleware to pass application context with all underlying data changes within an HTTP request:
 
 ```ts title="src/index.ts"
-import { bemiExpressMiddleware } from "@bemi-io/drizzle";
+import { pgstackExpressMiddleware } from "@pgstack/drizzle";
 import express, { Request } from "express";
 
 const app = express();
 
 // This is where you set any information that should be stored as context with all data changes
 app.use(
-  bemiExpressMiddleware((req: Request) => ({
+  pgstackExpressMiddleware((req: Request) => ({
     endpoint: req.url,
     params: req.body,
     userId: req.user?.id,
@@ -87,13 +87,13 @@ app.use(
 
 ### Inline context
 
-It is also possible to manually set or override context by using the `bemiContext` function:
+It is also possible to manually set or override context by using the `pgstackContext` function:
 
 ```ts title="src/lambda-function.ts"
-import { setBemiContext } from "@bemi-io/drizzle";
+import { setPgStackContext } from "@pgstack/drizzle";
 
 export const handler = async (event) => {
-  setBemiContext({
+  setPgStackContext({
     gqlField: `${event.typeName}.${event.fieldName}`,
     gqlArguments: event.arguments,
     origin: event.request.headers.origin,
@@ -105,21 +105,21 @@ export const handler = async (event) => {
 
 ### tRPC
 
-You can also use the `bemiTRPCMiddleware` to automatically pass application context within [tRPC](https://github.com/trpc/trpc) procedures:
+You can also use the `pgstackTRPCMiddleware` to automatically pass application context within [tRPC](https://github.com/trpc/trpc) procedures:
 
 ```ts title="src/trpc.ts"
-import { bemiTRPCMiddleware } from "@bemi-io/drizzle";
+import { pgstackTRPCMiddleware } from "@pgstack/drizzle";
 import { initTRPC } from '@trpc/server';
 
 const t = initTRPC.context<MyContext>().create();
 
 // Create a context middleware for tRPC to set the application context
-const bemiMiddleware = bemiTRPCMiddleware(({ ctx }) => ({
+const pgstackMiddleware = pgstackTRPCMiddleware(({ ctx }) => ({
   userId: ctx.session?.user?.id,
 }));
 
 // Use the context middleware in your tRPC procedures
-export const publicProcedure = t.procedure.use(bemiMiddleware);
+export const publicProcedure = t.procedure.use(pgstackMiddleware);
 
 ```
 
@@ -150,5 +150,5 @@ Example output:
 
 ## License
 
-Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/bemi-io-drizzle/blob/main/LICENSE).
+Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/pgstack-drizzle/blob/main/LICENSE).
 If you need to modify and distribute the code, please release it to contribute back to the open-source community.

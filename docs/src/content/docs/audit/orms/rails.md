@@ -11,7 +11,7 @@ sidebar:
 
 # Ruby on Rails
 
-[View the integration on GitHub](https://github.com/pgstack-io/bemi-rails)
+[View the integration on GitHub](https://github.com/pgstack-io/pgstack-rails)
 
 [PgStack Audit](https://pgstack.io/) plugs into [Ruby on Rails](https://github.com/rails/rails) with Active Record and PostgreSQL to track database changes automatically. It supports audit trails with application context and historical queries in your application.
 
@@ -28,13 +28,13 @@ This Ruby gem passes application-specific context with database changes through 
 1. Install the gem
 
 ```rb title="Gemfile"
-gem 'bemi-rails'
+gem 'pgstack-rails'
 ```
 
 2. Generate a Rails migration file to add lightweight [PostgreSQL triggers](https://www.postgresql.org/docs/current/plpgsql-trigger.html) for passing application context with all data changes into PostgreSQL replication log
 
 ```sh
-bin/rails g bemi:migration
+bin/rails g pgstack:migration
 ```
 
 3. Run the rails migration
@@ -49,12 +49,12 @@ You can specify custom application context that will be automatically passed wit
 
 ```rb title="app/controllers/application_controller.rb"
 class ApplicationController < ActionController::Base
-  before_action :set_bemi_context
+  before_action :set_pgstack_context
 
   private
 
-  def set_bemi_context
-    Bemi.set_context(
+  def set_pgstack_context
+    PgStack.set_context(
       user_id: current_user&.id,
       endpoint: "#{request.method} #{request.path}",
       method: "#{self.class}##{action_name}",
@@ -121,32 +121,32 @@ production:
 
 Create a new model that connects to the destination database:
 
-```rb title="app/models/bemi_record.rb"
+```rb title="app/models/pgstack_record.rb"
 # frozen_string_literal: true
 
-class BemiRecord < ApplicationRecord
+class PgstackRecord < ApplicationRecord
   self.abstract_class = true
   connects_to database: { writing: :pgstack, reading: :pgstack }
 end
 ```
 
-Create a new `BemiChange` model to access all data changes:
+Create a new `PgstackChange` model to access all data changes:
 
-```rb title="app/models/bemi_change.rb"
+```rb title="app/models/pgstack_change.rb"
 # frozen_string_literal: true
 
-class BemiChange < BemiRecord
-  include Bemi::ChangeQueryHelpers
+class PgstackChange < PgstackRecord
+  include PgStack::ChangeQueryHelpers
   self.table_name = 'changes'
 end
 ```
 
-Add a helper module to the tracked models or your main `ApplicationRecord` and set `bemi_change_class`:
+Add a helper module to the tracked models or your main `ApplicationRecord` and set `pgstack_change_class`:
 
 ```rb title="app/models/application_record.rb"
 class ApplicationRecord < ActiveRecord::Base
-  include Bemi::RecordQueryHelpers
-  bemi_change_class 'BemiChange'
+  include PgStack::RecordQueryHelpers
+  pgstack_change_class 'PgstackChange'
   # ...
 end
 ```
@@ -154,8 +154,8 @@ end
 ### Query changes
 
 ```rb
-BemiChange.take
-# => #<BemiChange:0x000000012f7fab40
+PgstackChange.take
+# => #<PgstackChange:0x000000012f7fab40
 #  id: "fe85c5e2-489c-4172-83dd-b58f25edb412",
 #  committed_at: Tue, 25 Apr 2024 22:15:50.890000000 UTC +00:00,
 #  table: "todos",
@@ -173,7 +173,7 @@ BemiChange.take
 ### Diff changed values
 
 ```rb
-BemiChange.take.diff
+PgstackChange.take.diff
 # => { "task" => ["Walk", "Run"], "completed" => [false, true] }
 ```
 
@@ -181,50 +181,50 @@ BemiChange.take.diff
 
 ```
 record = Todo.find(...)
-record.bemi_changes.limit(10)
+record.pgstack_changes.limit(10)
 ```
 
 ### Filter by values
 
 ```rb
 # Query by the previous values
-record.bemi_changes.before(task: 'Walk')
-record.bemi_changes.before(task: 'Walk', completed: false)
-record.bemi_changes.before_not(task: 'Run')
+record.pgstack_changes.before(task: 'Walk')
+record.pgstack_changes.before(task: 'Walk', completed: false)
+record.pgstack_changes.before_not(task: 'Run')
 
 # Query by the new values
-record.bemi_changes.after(task: 'Run')
-record.bemi_changes.after(task: 'Run', completed: true)
-record.bemi_changes.after_not(task: 'Walk')
+record.pgstack_changes.after(task: 'Run')
+record.pgstack_changes.after(task: 'Run', completed: true)
+record.pgstack_changes.after_not(task: 'Walk')
 
 # Query by the context values
-record.bemi_changes.context(user_id: 1)
-record.bemi_changes.context(user_id: 1, api_endpoint: '/tasks/complete')
-record.bemi_changes.context_not(user_id: 123)
+record.pgstack_changes.context(user_id: 1)
+record.pgstack_changes.context(user_id: 1, api_endpoint: '/tasks/complete')
+record.pgstack_changes.context_not(user_id: 123)
 
 # Chain methods
-record.bemi_changes.before(task: 'Walk').after(task: 'Run')
+record.pgstack_changes.before(task: 'Walk').after(task: 'Run')
 ```
 
 ### Filter by operation
 
 ```rb
-record.bemi_changes.created
-record.bemi_changes.updated
-record.bemi_changes.deleted
+record.pgstack_changes.created
+record.pgstack_changes.updated
+record.pgstack_changes.deleted
 ```
 
 ### Sort changes
 
 ```rb
-record.bemi_changes.asc
-record.bemi_changes.desc
+record.pgstack_changes.asc
+record.pgstack_changes.desc
 ```
 
 ### Build a custom query
 
 ```rb
-changes = BemiChange.
+changes = PgstackChange.
   where(table: 'todos', operation: 'UPDATE').
   where('context @> ?', { user_id: 1 }.to_json).
   order(committed_at: :desc).
@@ -233,7 +233,7 @@ changes = BemiChange.
 
 ## Alternative gems
 
-| Feature | [PgStack](https://github.com/pgstack-io/bemi-rails) | [PaperTrail](https://github.com/paper-trail-gem/paper_trail) | [Audited](https://github.com/collectiveidea/audited) | [Logidze](https://github.com/palkan/logidze) |
+| Feature | [PgStack](https://github.com/pgstack-io/pgstack-rails) | [PaperTrail](https://github.com/paper-trail-gem/paper_trail) | [Audited](https://github.com/collectiveidea/audited) | [Logidze](https://github.com/palkan/logidze) |
 | --- | --- | --- | --- | --- |
 | Change capture | CDC | Callbacks | Callbacks | Triggers |
 | Open-source gem | ✅ | ✅ | ✅ | ✅ |
@@ -247,5 +247,5 @@ For the broader tradeoffs between application libraries, triggers, and logical r
 
 ## License
 
-Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/bemi-rails/blob/main/LICENSE).
+Distributed under the terms of the [LGPL-3.0](https://github.com/pgstack-io/pgstack-rails/blob/main/LICENSE).
 If you need to modify and distribute the code, please release it to contribute back to the open-source community.
