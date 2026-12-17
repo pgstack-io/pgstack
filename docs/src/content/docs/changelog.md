@@ -1,7 +1,6 @@
 ---
 title: "PgStack changelog"
 description: "Product releases and improvements for PgStack Access and PgStack Audit."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Changelog"
 ---

@@ -3,7 +3,6 @@ title: PgStack Audit MikroORM Integration - Automatic Database Change Tracking f
 sidebar_label: MikroORM
 hide_title: true
 description: Learn how PgStack Audit integrates with MikroORM and PostgreSQL to automatically track database changes. This guide covers the installation and use of PgStack Audit with MikroORM to enable context-aware audit trails in your application.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, MikroORM integration, PostgreSQL change tracking, database auditing, application context, audit trails, MikroORM PostgreSQL, database change monitoring]
 sidebar:
   label: MikroORM

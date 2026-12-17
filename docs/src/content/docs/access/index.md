@@ -1,7 +1,6 @@
 ---
 title: "PgStack Access"
 description: "Record and review SQL queries executed by engineers and AI agents during temporary PostgreSQL sessions."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Overview"
 ---

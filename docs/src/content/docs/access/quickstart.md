@@ -1,7 +1,6 @@
 ---
 title: "Access quickstart"
 description: "Install the PgStack CLI, sign in, and start a temporary PostgreSQL session."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Quickstart"
 ---

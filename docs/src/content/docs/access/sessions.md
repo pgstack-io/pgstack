@@ -1,7 +1,6 @@
 ---
 title: "Recorded sessions"
 description: "Review recorded SQL queries and list, extend, or revoke PostgreSQL Access sessions."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Recorded sessions"
 ---

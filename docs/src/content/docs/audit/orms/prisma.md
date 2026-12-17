@@ -3,7 +3,6 @@ title: PgStack Audit Prisma Integration - Automate Context-Aware Audit Trails wi
 sidebar_label: Prisma
 hide_title: true
 description: Learn how PgStack Audit integrates with Prisma and PostgreSQL to automatically track database changes, providing audit trails for your applications. Learn how to install and use the PgStack Audit Prisma package for data tracking.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, Prisma, PostgreSQL, database auditing, data tracking, context-aware audit, application context, database actions, database prisma activity]
 sidebar:
   label: Prisma

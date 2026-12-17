@@ -1,7 +1,6 @@
 ---
 title: "Access for AI agents"
 description: "Record and review SQL queries from AI coding agents using temporary PostgreSQL sessions."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "AI agents"
 ---

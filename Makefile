@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 
-.PHONY: install check test build up docs-install docs-up docs-check docs-build docs-test
+.PHONY: install check test build up docs-install docs-up docs-down docs-check docs-build docs-test
 install:
 	devbox run "cd cli && bun install --frozen-lockfile"
 
@@ -29,6 +29,9 @@ docs-install:
 
 docs-up:
 	devbox run "(test -f docs/node_modules/.modules.yaml || pnpm --dir docs install --frozen-lockfile) && pnpm --dir docs run dev"
+
+docs-down:
+	devbox run "pnpm --dir docs run dev stop"
 
 docs-check:
 	devbox run "pnpm --dir docs run check"

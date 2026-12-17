@@ -1,7 +1,6 @@
 ---
 title: "PgStack documentation"
 description: "Control PostgreSQL access and track data changes with PgStack Access and Audit."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "PgStack documentation"
 ---

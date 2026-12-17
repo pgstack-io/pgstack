@@ -3,7 +3,6 @@ title: PgStack Audit Drizzle Integration - Automatic Database Change Tracking fo
 sidebar_label: Drizzle
 hide_title: true
 description: Learn how PgStack Audit integrates with Drizzle and PostgreSQL to automatically track database changes. This guide covers the installation and use of PgStack Audit with Drizzle to enable context-aware audit trails in your application.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, Drizzle integration, Drizzle ORM, PostgreSQL change tracking, database auditing, application context, audit trails, Drizzle PostgreSQL, database change monitoring]
 sidebar:
   label: Drizzle

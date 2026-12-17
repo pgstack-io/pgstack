@@ -1,7 +1,6 @@
 ---
 title: "Hosting and open source"
 description: "Learn about PgStack open-source components and self-hosting options."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Hosting and open source"
 ---

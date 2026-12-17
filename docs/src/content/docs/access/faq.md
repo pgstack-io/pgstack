@@ -1,7 +1,6 @@
 ---
 title: "Access FAQ"
 description: "Answers about temporary PostgreSQL access, SQL events, session expiration, and PgStack Access."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "FAQ"
 ---

@@ -3,7 +3,6 @@ title: PgStack Audit TypeORM Integration - Automatic Database Change Tracking fo
 sidebar_label: TypeORM
 hide_title: true
 description: Learn how PgStack Audit integrates with TypeORM and PostgreSQL to automatically track database changes. This guide covers the installation and use of PgStack Audit with TypeORM to enable context-aware audit trails in your application.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, TypeORM integration, PostgreSQL change tracking, database auditing, application context, audit trails, TypeORM PostgreSQL, database change monitoring]
 sidebar:
   label: TypeORM

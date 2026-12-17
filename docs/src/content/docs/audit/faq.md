@@ -1,7 +1,6 @@
 ---
 title: "Audit FAQ"
 description: "Answers about PostgreSQL change capture, application context, and PgStack Audit."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "FAQ"
 ---

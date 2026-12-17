@@ -1,7 +1,6 @@
 ---
 title: "PgStack CLI reference"
 description: "Commands and options for authentication and PostgreSQL Access sessions."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "CLI reference"
 ---

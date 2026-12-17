@@ -3,7 +3,6 @@ title: PgStack Audit vs. PaperTrail, Audited, Logidze - Advanced Rails Audit Tra
 sidebar_label: Ruby on Rails
 hide_title: true
 description: PgStack Audit tracks database changes in Ruby on Rails, with PaperTrail, Audited, and Logidze as alternative gems. Learn how PgStack Audit integrates with ActiveRecord and PostgreSQL to offer reliable, scalable audit trails with minimal performance impact.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, PaperTrail, Audited, Logidze, Rails audit trails, ActiveRecord tracking, database change logging, Rails data auditing, Rails model changes tracking]
 sidebar:
   label: Ruby on Rails

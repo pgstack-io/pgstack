@@ -1,7 +1,6 @@
 ---
 title: "Access configuration"
 description: "Configure database connectivity, upstream permissions, read-only sessions, and team permissions for PgStack Access."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Configuration"
 ---

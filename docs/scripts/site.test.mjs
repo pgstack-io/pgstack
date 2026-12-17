@@ -15,7 +15,8 @@ for (const page of pages) {
   test(`${page.path} renders and points to its production canonical URL`, () => {
     const html = read(output(page.path));
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
-    assert.ok(html.includes('content="https://pgstack.io/docs/images/brand/pgstack-logo.png"'));
+    assert.match(html, /<meta property="og:image" content="https:\/\/pgstack\.io\/images\/preview\.png"\s*\/?>/);
+    assert.match(html, /<meta name="twitter:image" content="https:\/\/pgstack\.io\/images\/preview\.png"\s*\/?>/);
     assert.ok(html.includes(`rel="canonical" href="${canonical(page.path)}"`));
     assert.ok(!/<meta[^>]+(?:name="robots"[^>]+content="noindex|content="noindex[^>]+name="robots")/.test(html));
     for (const match of html.matchAll(/(href|src)="([^"<>]+)"/g)) {

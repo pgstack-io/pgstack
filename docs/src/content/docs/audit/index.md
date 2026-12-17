@@ -1,7 +1,6 @@
 ---
 title: "PgStack Audit"
 description: "Track PostgreSQL changes in the background without changing table structures, with before-and-after values and optional application context."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Overview"
 ---

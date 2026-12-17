@@ -1,7 +1,6 @@
 ---
 title: "PgStack alternatives"
 description: "Compare PgStack Access and Audit with PostgreSQL triggers, application tracking, CDC, and pgAudit."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Alternatives"
 ---

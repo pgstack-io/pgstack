@@ -3,7 +3,6 @@ title: PgStack Audit SQLAlchemy Integration - Automate Context-Aware Audit Trail
 sidebar_label: SQLAlchemy
 hide_title: true
 description: Learn how PgStack Audit integrates with SQLAlchemy and PostgreSQL to automatically track database changes, providing audit trails for your applications. Learn how to install and use the PgStack Audit SQLAlchemy Python package for data tracking.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, SQLAlchemy, PostgreSQL, database auditing, data tracking, context-aware audit, application context, audit log, audit trail, data versioning]
 sidebar:
   label: SQLAlchemy

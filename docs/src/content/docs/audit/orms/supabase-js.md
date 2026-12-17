@@ -3,7 +3,6 @@ title: PgStack Audit Supabase JS Integration - Automate Context-Aware Audit Trai
 sidebar_label: Supabase JS
 hide_title: true
 description: Learn how PgStack Audit integrates with Supabase JS and PostgreSQL to automatically track database changes, providing audit trails for your applications. Learn how to install and use the PgStack Audit Supabase JS package for data tracking.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, Supabase, PostgreSQL, database auditing, data tracking, context-aware audit, application context, audit log, audit trail, data versioning]
 sidebar:
   label: Supabase JS

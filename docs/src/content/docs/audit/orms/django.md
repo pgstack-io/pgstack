@@ -3,7 +3,6 @@ title: PgStack Audit Django Integration - Automate Context-Aware Audit Trails wi
 sidebar_label: Django
 hide_title: true
 description: Learn how PgStack Audit integrates with Django and PostgreSQL to automatically track database changes, providing audit trails for your applications. Learn how to install and use the PgStack Audit Django Python package for data tracking.
-image: '/docs/images/brand/pgstack-logo.png'
 keywords: [PgStack Audit, Django, PostgreSQL, database auditing, data tracking, context-aware audit, application context, audit log, audit trail, data versioning]
 sidebar:
   label: Django

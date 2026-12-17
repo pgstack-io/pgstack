@@ -1,7 +1,6 @@
 ---
 title: "Query change history"
 description: "Query PgStack Audit history using PostgreSQL clients, SQL, and ORM integrations."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Query change history"
 ---

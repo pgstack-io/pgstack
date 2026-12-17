@@ -11,6 +11,7 @@ make docs-up
 ```
 
 Open http://127.0.0.1:4321/docs. Dependencies install automatically on first run.
+Run `make docs-down` to stop the development server.
 Use `make docs-install` after dependency changes. The root Devbox
 environment provides Node.js, pnpm, and the Bun CLI runtime. The docs retain
 their own pnpm lockfile.

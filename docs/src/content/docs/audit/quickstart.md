@@ -1,7 +1,6 @@
 ---
 title: "Audit quickstart"
 description: "Connect PostgreSQL to PgStack Audit and verify your first captured data change."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Quickstart"
 ---

@@ -1,7 +1,6 @@
 ---
 title: "Upstream PostgreSQL"
 description: "Configure PostgreSQL logical replication, tracked tables, and connectivity for PgStack Audit."
-image: "/docs/images/brand/pgstack-logo.png"
 sidebar:
   label: "Upstream PostgreSQL"
 ---
@@ -79,6 +78,28 @@ A VPN node in your private network establishes a tunnel to PgStack using hole pu
 ## Static IPs
 
 If your database requires IP allowlisting, [contact us](mailto:hi@pgstack.io) for the source addresses to allow. Scope database access to the required hosts and ports.
+
+## Major PostgreSQL upgrades
+
+If your upgrade requires dropping the logical replication slot, you can do this yourself with permission to drop the slot and edit the Audit connection. Reconnect the same PgStack project to keep its existing audit history. Keep writers paused throughout the upgrade because PgStack cannot backfill changes made while the slot is absent.
+
+1. Pause all application writes, including background jobs, and let in-flight write transactions finish. Commit one test change to a tracked table and wait for it to appear in Audit before disconnecting.
+2. In the project's Audit settings, temporarily save an incorrect PostgreSQL password. Wait for the connection to show **Error**, then run this query in your primary PostgreSQL database to check that the slot is inactive.
+
+   ```sql
+   SELECT slot_name, active
+   FROM pg_replication_slots
+   WHERE slot_type = 'logical' AND database = current_database();
+   ```
+
+3. Drop the project's slot in your primary PostgreSQL database. Replace `pgstack` with the actual slot name if different. Older connections may use `bemi`. Leave the publication in place.
+
+   ```sql
+   SELECT pg_drop_replication_slot('pgstack');
+   ```
+
+4. Upgrade PostgreSQL. In the same project's Audit settings, restore the correct connection details and confirm your tracked tables. PgStack creates a new slot when it reconnects.
+5. Commit a second test change to a tracked table. Confirm both test changes appear in Audit before resuming application writes.
 
 ## Disconnecting
 

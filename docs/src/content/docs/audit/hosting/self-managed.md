@@ -4,7 +4,6 @@ sidebar_label: Self-Managed
 hide_title: true
 description: Learn how to configure your self-managed database with PgStack Audit for real-time data tracking using Change Data Capture (CDC). Includes detailed setup instructions for connections and WAL levels.
 keywords: [PgStack Audit, Self-Managed, PostgreSQL, Change Data Capture, real-time data tracking, audit trail, WAL, logical replication]
-image: '/docs/images/brand/pgstack-logo.png'
 sidebar:
   label: Self-Managed
 ---
